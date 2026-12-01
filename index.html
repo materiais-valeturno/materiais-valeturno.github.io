@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materiais e Romaneio · Vale Turno</title>
+<meta name="theme-color" content="#1d2329">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#111519);--card:light-dark(#fff,#1a1f25);--ink:light-dark(#161b20,#e8ebee);--mute:light-dark(#5a646e,#9aa4ae);--line:light-dark(#d3d8dc,#2d343c);--band:#1d2329;--yel:#f2c200;--ok:light-dark(#17724a,#4cc38a);--blue:light-dark(#1f5fbf,#79a9ff);--bad:light-dark(#b42318,#ff7a6e)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.N{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700}
+header{background:var(--band);color:#f4f6f8;padding:22px max(4vw,16px) 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(26px,4vw,40px)/1.05 "Archivo Narrow",Archivo,sans-serif;margin:0;text-wrap:balance}
+.sub{color:#aab3bc;margin:6px 0 18px;font-size:15px}.sub button{background:none;border:0;color:#cfd5db;text-decoration:underline;min-height:0;padding:0;font:inherit;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a434c;border:1px solid #3a434c}
+.stats div{background:var(--band);padding:10px 14px}.stats b{display:block;font:700 clamp(24px,3.4vw,34px)/1.1 "Archivo Narrow",Archivo,sans-serif;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:#aab3bc}
+.stats div:first-child b{color:var(--yel)}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav a{flex:none;color:#cfd5db;text-decoration:none;padding:12px 18px;font-weight:600;border-bottom:4px solid transparent}
+nav a[aria-current]{color:#fff;border-color:var(--yel)}
+main{padding:clamp(18px,3vw,36px) max(4vw,16px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,24px)}
+h2{font:700 24px/1.15 "Archivo Narrow",Archivo,sans-serif;margin:0 0 14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 11px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,label.big:focus-within{outline:3px solid var(--yel);outline-offset:1px}
+button,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+button.pri{background:var(--yel);border-color:var(--yel);color:#1d2329}
+button.dark{background:var(--band);border-color:var(--band);color:#fff}
+button.danger{color:var(--bad)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mt{margin-top:16px}
+.hint{font-size:13px;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.trip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-bottom:20px;border-left:6px solid var(--yel)}
+.trip .info{font-size:14px;color:var(--mute)}.trip .info b{color:var(--ink)}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;border-radius:10px;border:2px solid var(--band);background:var(--band);color:#fff;font:700 20px "Archivo Narrow",Archivo,sans-serif;cursor:pointer;text-align:center;padding:12px}
+.big svg{width:40px;height:40px}.big small{font:500 13px Archivo,sans-serif;color:#c3cad1}
+.big.done{background:var(--card);color:var(--ink);border-color:var(--line);min-height:56px;flex-direction:row;font-size:17px}.big.done svg{width:24px;height:24px}.big.done small{color:var(--mute)}
+.prev{display:block;width:100%;max-height:300px;object-fit:contain;background:var(--bg);border-radius:8px;margin-top:12px}
+.loaded{list-style:none;margin:0;padding:0}.loaded li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.loaded img,.loaded .ph{width:52px;height:52px;border-radius:5px;object-fit:cover;background:var(--bg)}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.bulk{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.bulk select{width:auto;min-width:200px;margin:0;background:#2a323a;color:#fff;border-color:#3a434c}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody.click tr{cursor:pointer}tbody.click tr:hover{background:light-dark(#f6f7f8,#20262d)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.c{font:700 16px "Archivo Narrow",Archivo,sans-serif;white-space:nowrap}
+.th{width:40px;height:40px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:8px}
+.chk{width:22px;height:22px;min-height:0;margin:0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.p-sem{color:var(--bad)}.p-rom{color:var(--blue)}.p-exp{color:var(--ok)}
+.empty{padding:36px 20px;text-align:center;color:var(--mute)}
+.fold{margin-bottom:14px}
+.roms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.rc{text-align:left;display:block;width:100%;height:auto;padding:16px;white-space:normal;border-left:6px solid var(--yel)}.rc.exp{border-left-color:var(--ok)}
+.rc b{font:700 22px "Archivo Narrow",Archivo,sans-serif;display:block}
+.paper{background:#fff;color:#111;max-width:1000px;margin:0 auto;padding:clamp(18px,3vw,40px);border:1px solid #cfd4d8;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+.paper h3{font:700 clamp(22px,3vw,30px)/1.1 "Archivo Narrow",Archivo,sans-serif;margin:0}
+.paper .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:14px}
+.paper .num{font:700 30px "Archivo Narrow",Archivo,sans-serif;background:var(--yel);padding:2px 12px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;font-size:14px;margin-bottom:16px}.meta span{display:block;color:#555;font-size:12px}
+.paper table{background:#fff;color:#111}.paper th{color:#444;border-color:#111}.paper td{border-color:#ddd}
+.paper .th{width:48px;height:48px;margin:0}
+.sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;font-size:13px;text-align:center}.sig div{border-top:1px solid #111;padding-top:6px}
+.ov{position:fixed;inset:0;background:rgba(10,14,18,.55);z-index:30;display:grid;place-items:center;padding:16px}
+.ov .card{width:min(680px,100%);max-height:92vh;overflow:auto}
+.ov .ph-big{width:100%;max-height:260px;object-fit:contain;background:var(--bg);border-radius:8px;margin-bottom:12px}
+#gate{background:var(--band)}#gate .card{width:min(420px,100%)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--band);color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;max-width:92vw;z-index:40;transition:opacity .25s}
+.toast.off{opacity:0;pointer-events:none}
+.note{background:var(--yel);color:#1d2329;padding:10px max(4vw,16px);font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools .q{grid-column:1/-1}.meta,.sig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trip{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header><div class="wrap">
+<h1>Materiais da desmobilização · Vale Turno</h1>
+<p class="sub">No dia da viagem, registre com foto e descrição cada item que sobe na carreta. Cada registro vira linha do romaneio. <button type="button" id="b-sair">Sair</button></p>
+<div class="stats"><div><b id="s-tot">0</b><span>itens registrados</span></div><div><b id="s-sem">0</b><span>fora de romaneio</span></div><div><b id="s-rom">0</b><span>em carga</span></div><div><b id="s-exp">0</b><span>expedidos</span></div></div>
+<nav><a href="#carregar">Carregamento</a><a href="#materiais">Materiais</a><a href="#romaneios">Romaneios</a></nav>
+</div></header>
+<div class="note" id="note" hidden></div>
+<main><div class="wrap">
+
+<section id="v-carregar">
+<div class="card trip">
+<label>Carreta / romaneio em carregamento<select id="c-rom"></select></label>
+<a class="btn" href="#romaneios" id="c-newrom">Novo romaneio</a>
+<div class="info full" id="c-info"></div>
+</div>
+<div class="grid">
+<form class="card" id="cf" autocomplete="off">
+<h2>Registrar item na carreta</h2>
+<label class="big" id="b-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span id="foto-l">Tirar foto do item</span><small id="foto-s">obrigatória</small><input class="vh" id="c-foto" type="file" accept="image/*" capture="environment"></label>
+<img class="prev" id="c-img" alt="Foto do item" hidden>
+<div class="fields mt">
+<label class="full">Descrição do item *<input id="c-descricao" required maxlength="160" placeholder="Ex.: Furadeira de impacto Bosch GSB 13 RE"></label>
+<label>Quantidade<input id="c-qtd" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+<label>Unidade<select id="c-unidade"></select></label>
+<label>Estado<select id="c-estado"></select></label>
+<label>Categoria<select id="c-categoria"></select></label>
+<label class="full">Patrimônio / TAG / nº de série<input id="c-patrimonio" maxlength="60"></label>
+<label class="full">Observação<input id="c-obs" maxlength="400" placeholder="Avarias, acessórios, o que vai junto"></label>
+</div>
+<p class="hint">Dica: para não digitar, toque no microfone do teclado do celular dentro do campo.</p>
+<div class="row mt"><button class="pri" type="submit" id="c-save">Incluir na carreta</button><button type="button" id="c-clear">Limpar</button></div>
+<p class="hint" id="c-msg"></p>
+</form>
+<div class="card" id="ld-card"><h2>Já na carreta <span class="hint" id="ld-n"></span></h2><ul class="loaded" id="loaded"></ul><p class="empty" id="ld-empty">Nada registrado nesta viagem ainda.</p></div>
+</div>
+</section>
+
+<section id="v-materiais" hidden>
+<details class="card fold"><summary><b>Importar lista do Excel</b> <span class="hint">— para materiais já levantados</span></summary>
+<p class="hint">Copie as linhas do Excel nesta ordem: <b>Descrição · Quantidade · Unidade · Categoria · Local · Destino · Patrimônio</b>. Só a descrição é obrigatória.</p>
+<textarea id="imp-txt" rows="6"></textarea>
+<div class="row mt"><button class="dark" id="imp-go" type="button">Importar linhas</button><span class="hint" id="imp-msg"></span></div>
+</details>
+<div class="tools">
+<label class="q">Buscar<input id="q" type="search" placeholder="Código, descrição ou patrimônio"></label>
+<label>Local<select id="fl-loc"></select></label>
+<label>Destino<select id="fl-dest"></select></label>
+<label>Situação<select id="fl-st"><option value="">Todas</option><option>Fora de romaneio</option><option>Em carga</option><option>Expedido</option></select></label>
+</div>
+<div class="bulk row" id="bulk" hidden><b id="bk-n"></b><select id="bk-rom"></select><button class="pri" id="bk-add" type="button">Incluir no romaneio</button><button id="bk-clr" type="button">Limpar seleção</button></div>
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="hint" id="l-count"></span><button id="b-csv" type="button">Exportar lista (CSV)</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th><input type="checkbox" class="chk" id="chk-all" aria-label="Selecionar todos"></th><th>Código</th><th>Material</th><th>Qtd</th><th>Estado</th><th>Local</th><th>Destino</th><th>Situação</th></tr></thead><tbody id="tb" class="click"></tbody></table></div>
+<div class="empty" id="l-empty" hidden></div>
+</section>
+
+<section id="v-romaneios" hidden>
+<div id="rom-list">
+<details class="card fold" id="rom-new"><summary><b>Novo romaneio</b> <span class="hint">— uma carreta para um destino</span></summary>
+<form id="rform" class="fields mt">
+<label>Destino *<input id="r-dest" list="l-dest" required maxlength="80" value="Sede Recife"></label>
+<label>Contrato / centro de custo de destino<input id="r-ctr" maxlength="80"></label>
+<label>Origem<input id="r-orig" maxlength="120" value="Contrato Vale Turno – Carajás/PA (5500094770)"></label>
+<label>Local de carregamento<input id="r-loc" list="l-loc" maxlength="80" value="Casa Parauapebas"></label>
+<label>Transportadora<input id="r-transp" maxlength="80"></label>
+<label>Placa da carreta<input id="r-placa" maxlength="20"></label>
+<label>Motorista<input id="r-mot" maxlength="80"></label>
+<label>Data da viagem<input id="r-data" type="date"></label>
+<label class="full">Responsável pela expedição<input id="r-resp" maxlength="80"></label>
+<div class="full row"><button class="pri" type="submit">Criar romaneio</button></div>
+</form></details>
+<div class="roms" id="roms"></div>
+<div class="empty" id="r-empty" hidden>Nenhum romaneio ainda. Crie o da primeira carreta acima.</div>
+</div>
+<div id="rom-doc" hidden></div>
+</section>
+
+</div></main>
+<div class="ov" id="ed" hidden><form class="card" id="ed-f" autocomplete="off">
+<div class="row" style="justify-content:space-between"><h2 id="ed-t" style="margin:0">Editar item</h2><button type="button" id="ed-x">Fechar</button></div>
+<img class="ph-big mt" id="ed-img" alt="" hidden>
+<div class="fields mt">
+<label class="full">Descrição *<input id="e-descricao" required maxlength="160"></label>
+<label>Quantidade<input id="e-qtd" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Unidade<select id="e-unidade"></select></label>
+<label>Categoria<select id="e-categoria"></select></label>
+<label>Estado<select id="e-estado"></select></label>
+<label>Patrimônio / TAG / nº série<input id="e-patrimonio" maxlength="60"></label>
+<label>Local<input id="e-local" list="l-loc" maxlength="80"></label>
+<label class="full">Destino<input id="e-destino" list="l-dest" maxlength="80"></label>
+<label class="full">Observações<textarea id="e-obs" maxlength="400"></textarea></label>
+<label class="full">Trocar foto<input id="e-foto" type="file" accept="image/*" capture="environment"></label>
+</div>
+<div class="row mt"><button class="pri" type="submit">Salvar</button><button type="button" class="danger" id="ed-del">Excluir item</button></div>
+</form></div>
+<div class="ov" id="gate" hidden><form class="card" id="gate-f" autocomplete="off">
+<h2>Materiais · Vale Turno</h2>
+<p class="hint">Digite o código de acesso da equipe. Ele fica salvo neste celular.</p>
+<label>Código de acesso<input id="gate-code" required autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<div class="row mt"><button class="pri" type="submit" id="gate-go">Entrar</button></div>
+<p class="hint" id="gate-msg"></p>
+</form></div>
+<datalist id="l-loc"></datalist><datalist id="l-dest"></datalist>
+<div class="toast off" id="toast" role="status"></div>
+<script>
+{
+const SB='https://bimvhfuvsnzrrduzkgku.supabase.co/rest/v1',KEY='sb_publishable_dFVhLGlNpyuCtWbjiwX2dg_fD5HB1lW';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Ferramenta','Equipamento','Máquina','Material de consumo','Peça / componente','EPI','Informática','Mobiliário','Elétrico','Outros'];
+const UNS=['un','pç','jg','cx','saco','m','m²','kg','l','rolo','kit'];
+const ESTS=['Bom','Regular','Avariado','Sucata','Não avaliado'];
+const LOCS=['Casa Parauapebas','Canteiro N5','São Félix do Xingu'];
+const DESTS=['Sede Recife','Outro contrato Veman','Devolução à Vale','Descarte / sucata'];
+const FK=['descricao','qtd','unidade','categoria','estado','patrimonio','local','destino','obs'];
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let CODE=LS.get('mt-code')||'',itens=[],roms=[],editId=null,edFoto=null,openRom=null,sel=new Set(),ready=false,busy=0;
+
+/* ---------- Supabase (REST) ---------- */
+async function api(path,{method='GET',body,prefer,code=CODE}={}){
+ const h={apikey:KEY,'x-app-code':code,'Content-Type':'application/json'};if(prefer)h.Prefer=prefer;
+ const r=await fetch(SB+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)});
+ if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw Object.assign(new Error(m||('HTTP '+r.status)),{status:r.status})}
+ const t=await r.text();return t?JSON.parse(t):null}
+const enc=encodeURIComponent;
+const itemIn=r=>({id:r.id,cod:r.cod,descricao:r.descricao,qtd:+r.qtd,unidade:r.unidade||'',categoria:r.categoria||'',estado:r.estado||'',patrimonio:r.patrimonio||'',local:r.local||'',destino:r.destino||'',obs:r.obs||'',romaneio:r.romaneio||'',romAnteriores:r.rom_anteriores||[],origem:r.origem||'',thumb:r.thumb,fotoUrl:r.foto_url,criadoEm:r.criado_em,atualizadoEm:r.atualizado_em});
+const romIn=r=>({id:r.id,numero:r.numero,destino:r.destino,contrato:r.contrato||'',origem:r.origem||'',localCarga:r.local_carga||'',transportadora:r.transportadora||'',placa:r.placa||'',motorista:r.motorista||'',data:r.data||'',responsavel:r.responsavel||'',status:r.status,criadoEm:r.criado_em,expedidoEm:r.expedido_em});
+const MAP={romAnteriores:'rom_anteriores',fotoUrl:'foto_url',criadoEm:'criado_em',atualizadoEm:'atualizado_em',localCarga:'local_carga',expedidoEm:'expedido_em'};
+const out=o=>{const r={};for(const[k,v]of Object.entries(o)){const kk=MAP[k]||k;r[kk]=(kk==='romaneio'||kk==='data')&&!v?null:v}return r};
+const updItem=(id,d)=>api('/itens?id=eq.'+enc(id),{method:'PATCH',body:out({...d,atualizadoEm:new Date().toISOString()})});
+async function load(){if(!CODE)return;try{
+ const[a,b]=await Promise.all([api('/itens?select=*&order=cod.desc'),api('/romaneios?select=*&order=numero.desc')]);
+ itens=a.map(itemIn);roms=b.map(romIn);ready=true;note('');renderAll()}catch(e){note('Sem conexão com o banco agora. Os dados aparecem quando a internet voltar.')}}
+const poll=()=>{if(!document.hidden&&$('#ed').hidden&&!busy&&!sel.size)load()};
+setInterval(poll,20000);document.addEventListener('visibilitychange',poll);
+
+const opts=(arr,first)=>(first!=null?`<option value="">${esc(first)}</option>`:'')+arr.map(v=>`<option>${esc(v)}</option>`).join('');
+$('#e-unidade').innerHTML=opts(UNS);$('#e-categoria').innerHTML=opts(CATS);$('#e-estado').innerHTML=opts(ESTS);
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('off');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('off'),3400)};
+const note=m=>{$('#note').textContent=m;$('#note').hidden=!m};
+const romById=id=>roms.find(r=>r.id===id);
+const st=i=>!i.romaneio||!romById(i.romaneio)?'Fora de romaneio':(romById(i.romaneio).status==='Expedido'?'Expedido':'Em carga');
+const pillCls={'Fora de romaneio':'p-sem','Em carga':'p-rom','Expedido':'p-exp'};
+const img=s=>typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
+const furl=s=>typeof s==='string'&&/^fotos\/[a-z0-9-]+\.jpg$/.test(s)?s:'';
+const th=i=>img(i.thumb)||furl(i.fotoUrl);
+const fmtQ=q=>(+q||0).toLocaleString('pt-BR');
+const fmtD=d=>d?new Date(d+(d.length===10?'T12:00':'')).toLocaleDateString('pt-BR'):'—';
+async function resize(file,max,q){const b=await createImageBitmap(file);const k=Math.min(1,max/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+
+/* ---------- acesso ---------- */
+function showGate(m){$('#gate').hidden=false;$('#gate-msg').textContent=m||'';$('#gate-code').focus()}
+$('#gate-f').addEventListener('submit',async e=>{e.preventDefault();const c=$('#gate-code').value.trim().toLowerCase(),b=$('#gate-go');b.disabled=true;
+ try{if(await api('/rpc/check_code',{method:'POST',body:{},code:c})){CODE=c;LS.set('mt-code',c);$('#gate').hidden=true;await load()}else $('#gate-msg').textContent='Código incorreto. Confira com o responsável.'}
+ catch(err){$('#gate-msg').textContent='Sem conexão. Verifique a internet e tente de novo.'}finally{b.disabled=false}});
+$('#b-sair').onclick=()=>{CODE='';LS.del('mt-code');itens=[];roms=[];renderAll();showGate()};
+
+/* ---------- rotas ---------- */
+function route(){const v=['carregar','materiais','romaneios'].includes(location.hash.slice(1))?location.hash.slice(1):'carregar';
+ for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+v;
+ for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
+ if(v==='romaneios'&&ready&&!roms.length)$('#rom-new').open=true;
+ if(v!=='romaneios'){openRom=null;renderRoms()}}
+addEventListener('hashchange',route);
+
+/* ---------- carregamento ---------- */
+const curRom=()=>{const r=romById($('#c-rom').value);return r&&r.status!=='Expedido'?r:null};
+function renderTrip(){const el=$('#c-rom'),v=el.value||LS.get('mt-rom');const ab=roms.filter(r=>r.status!=='Expedido').sort((a,b)=>String(b.numero).localeCompare(String(a.numero)));
+ el.innerHTML=ab.length?ab.map(r=>`<option value="${esc(r.id)}">${esc(r.numero)} → ${esc(r.destino)}${r.placa?' · '+esc(r.placa):''}</option>`).join(''):'<option value="">Nenhum romaneio aberto — crie um</option>';
+ if(ab.some(r=>r.id===v))el.value=v;
+ const r=curRom();$('#c-info').innerHTML=r?`Carregando em <b>${esc(r.localCarga||'—')}</b> para <b>${esc(r.destino)}</b>${r.data?' · viagem '+esc(fmtD(r.data)):''}${r.motorista?' · motorista '+esc(r.motorista):''}`:'Crie o romaneio da carreta na aba Romaneios para começar.';
+ const li=r?itens.filter(i=>i.romaneio===r.id).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm))):[];
+ $('#ld-n').textContent=r?`${li.length} ${li.length===1?'item':'itens'}`:'';$('#ld-empty').hidden=li.length>0;
+ $('#loaded').innerHTML=li.map(i=>`<li data-id="${esc(i.id)}">${th(i)?`<img alt="" src="${esc(th(i))}">`:'<span class="ph"></span>'}<span><b>${esc(i.descricao)}</b><br><span class="hint">${esc(i.cod)} · ${esc(i.estado)}${i.patrimonio?' · '+esc(i.patrimonio):''}</span></span><span class="N">${esc(fmtQ(i.qtd))} ${esc(i.unidade)}</span></li>`).join('');
+ $('#c-save').disabled=!r}
+$('#c-rom').onchange=()=>{LS.set('mt-rom',$('#c-rom').value);renderTrip()};
+$('#loaded').addEventListener('click',e=>{const li=e.target.closest('li');if(li)openEd(li.dataset.id)});
+$('#c-unidade').innerHTML=opts(UNS);$('#c-estado').innerHTML=opts(ESTS);$('#c-categoria').innerHTML=opts(CATS);
+let foto=null;
+function setFoto(f){foto=f;const im=$('#c-img');im.hidden=!f;if(f)im.src=f.full;$('#b-foto').classList.toggle('done',!!f);$('#foto-l').textContent=f?'Trocar foto':'Tirar foto do item';$('#foto-s').textContent=f?'':'obrigatória'}
+$('#c-foto').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{setFoto({full:await resize(f,1000,.7),thumb:await resize(f,140,.6)});$('#c-descricao').focus()}catch(err){toast('Não consegui ler essa imagem. Tente de novo.')}});
+const CF=['descricao','qtd','unidade','estado','categoria','patrimonio','obs'];
+function clearCF(){$('#cf').reset();$('#c-qtd').value=1;setFoto(null)}
+$('#c-clear').onclick=()=>{clearCF();$('#c-msg').textContent=''};
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const r=curRom();if(!r)return toast('Escolha a carreta (romaneio) primeiro.');
+ if(!foto)return toast('Tire a foto do item antes de incluir.');
+ const d={};for(const k of CF){const v=$('#c-'+k).value.trim();d[k]=k==='qtd'?(+v.replace(',','.')||1):v}if(!d.descricao)return;
+ const b=$('#c-save');b.disabled=true;busy++;
+ try{const[row]=await api('/itens',{method:'POST',prefer:'return=representation',body:out({...d,local:r.localCarga||'',destino:r.destino,romaneio:r.id,origem:'carregamento',thumb:foto.thumb})});
+  await api('/fotos',{method:'POST',body:{id:row.id,img:foto.full}});
+  toast(`${row.cod} incluído no ${r.numero}.`);$('#c-msg').textContent=`Último: ${row.cod} — ${d.descricao}. Tire a foto do próximo item.`;clearCF();scrollTo(0,0);await load()}
+ catch(err){toast('Não foi possível salvar. Verifique a internet e tente de novo.')}finally{busy--;b.disabled=!curRom()}});
+
+/* ---------- editor ---------- */
+async function openEd(id){const i=itens.find(x=>x.id===id);if(!i)return;editId=id;edFoto=null;for(const k of FK)$('#e-'+k).value=i[k]??'';
+ $('#ed-t').textContent=`${i.cod} · editar`;const im=$('#ed-img');im.hidden=!th(i);im.src=furl(i.fotoUrl)||img(i.thumb);$('#ed-del').dataset.c='';$('#ed-del').textContent='Excluir item';$('#ed').hidden=false;$('#e-descricao').focus();
+ try{const[s]=await api('/fotos?select=img&id=eq.'+enc(id));if(s&&img(s.img)&&editId===id){im.src=s.img;im.hidden=false}}catch(e){}}
+const closeEd=()=>{$('#ed').hidden=true;editId=null};
+$('#ed-x').onclick=closeEd;$('#ed').addEventListener('click',e=>{if(e.target.id==='ed')closeEd()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ed').hidden)closeEd()});
+$('#e-foto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{edFoto={full:await resize(f,900,.7),thumb:await resize(f,140,.6)};$('#ed-img').src=edFoto.full;$('#ed-img').hidden=false}catch(err){toast('Não consegui ler essa imagem.')}});
+$('#ed-f').addEventListener('submit',async e=>{e.preventDefault();const id=editId;if(!id)return;const d={};for(const k of FK){const v=$('#e-'+k).value.trim();d[k]=k==='qtd'?(+v.replace(',','.')||0):v}
+ if(edFoto){d.thumb=edFoto.thumb;d.fotoUrl=null}
+ try{await updItem(id,d);if(edFoto)await api('/fotos',{method:'POST',prefer:'resolution=merge-duplicates',body:{id,img:edFoto.full}});toast('Item atualizado.');closeEd();await load()}catch(err){toast('Não foi possível salvar.')}});
+$('#ed-del').onclick=async e=>{const b=e.currentTarget,i=itens.find(x=>x.id===editId);if(!i)return;if(st(i)==='Expedido')return toast('Item já expedido — não pode ser excluído.');
+ if(!b.dataset.c){b.dataset.c='1';b.textContent='Confirmar exclusão';return}
+ try{await api('/itens?id=eq.'+enc(i.id),{method:'DELETE'});toast(i.cod+' excluído.');closeEd();await load()}catch(err){toast('Não foi possível excluir.')}};
+
+/* ---------- lista ---------- */
+function filtered(){const q=$('#q').value.trim().toLowerCase(),l=$('#fl-loc').value,d=$('#fl-dest').value,s=$('#fl-st').value;
+ return itens.filter(i=>(!q||[i.cod,i.descricao,i.patrimonio].some(v=>String(v||'').toLowerCase().includes(q)))&&(!l||i.local===l)&&(!d||i.destino===d)&&(!s||st(i)===s)).sort((a,b)=>String(b.cod).localeCompare(String(a.cod)))}
+function renderList(){const rows=filtered();$('#l-count').textContent=`${rows.length} de ${itens.length} itens`;
+ $('#tb').innerHTML=rows.map(i=>{const s=st(i),r=romById(i.romaneio);return `<tr data-id="${esc(i.id)}"><td><input type="checkbox" class="chk" data-id="${esc(i.id)}" ${sel.has(i.id)?'checked':''} aria-label="Selecionar ${esc(i.cod)}"></td>
+ <td class="c">${esc(i.cod)}</td><td>${th(i)?`<img class="th" alt="" loading="lazy" src="${esc(th(i))}">`:''}${esc(i.descricao)}${i.patrimonio?`<br><span class="hint">${esc(i.patrimonio)}</span>`:''}</td>
+ <td class="n">${esc(fmtQ(i.qtd))} ${esc(i.unidade)}</td><td>${esc(i.estado)}</td><td>${esc(i.local)}</td><td>${esc(i.destino)}</td><td><span class="pill ${pillCls[s]}">${esc(s)}${r?' · '+esc(r.numero)+(s==='Expedido'?' → '+esc(r.destino):''):''}</span></td></tr>`}).join('');
+ const em=$('#l-empty');em.hidden=rows.length>0;em.textContent=itens.length?'Nenhum item com esses filtros.':(ready?'Nenhum material registrado ainda. Use a aba Carregamento ou importe a lista do Excel acima.':'Carregando materiais…');
+ $('#chk-all').checked=rows.length>0&&rows.every(i=>sel.has(i.id));renderBulk()}
+function renderBulk(){for(const id of sel)if(!itens.some(i=>i.id===id))sel.delete(id);
+ $('#bulk').hidden=!sel.size;$('#bk-n').textContent=`${sel.size} selecionado${sel.size>1?'s':''}`;
+ const ab=roms.filter(r=>r.status!=='Expedido');$('#bk-rom').innerHTML=ab.length?ab.map(r=>`<option value="${esc(r.id)}">${esc(r.numero)} → ${esc(r.destino)}</option>`).join(''):'<option value="">Crie um romaneio primeiro</option>';$('#bk-add').disabled=!ab.length}
+$('#tb').addEventListener('click',e=>{const c=e.target.closest('.chk');if(c){c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);renderBulk();return}const tr=e.target.closest('tr');if(tr)openEd(tr.dataset.id)});
+$('#chk-all').onchange=e=>{for(const i of filtered())e.target.checked?sel.add(i.id):sel.delete(i.id);renderList()};
+for(const id of ['#q','#fl-loc','#fl-dest','#fl-st'])$(id).addEventListener('input',renderList);
+$('#bk-clr').onclick=()=>{sel.clear();renderList()};
+$('#bk-add').onclick=async()=>{const r=romById($('#bk-rom').value);if(!r)return;const ids=[...sel].filter(id=>{const i=itens.find(x=>x.id===id);return i&&i.romaneio!==r.id});
+ const b=$('#bk-add');b.disabled=true;busy++;let n=0;try{for(const id of ids){const i=itens.find(x=>x.id===id),cur=romById(i.romaneio),u={romaneio:r.id,destino:r.destino};if(cur&&cur.status==='Expedido')u.romAnteriores=[...(Array.isArray(i.romAnteriores)?i.romAnteriores:[]),cur.id];await updItem(id,u);n++}toast(`${n} item(ns) incluídos no ${r.numero}.`);sel.clear()}catch(err){toast(`Parou em ${n} itens: erro ao gravar.`)}finally{busy--;b.disabled=false;await load()}};
+$('#imp-go').onclick=async()=>{const lines=$('#imp-txt').value.split(/\r?\n/).map(l=>l.split(/\t|;/).map(s=>s.trim())).filter(c=>c[0]&&!/^descri/i.test(c[0]));
+ if(!lines.length)return $('#imp-msg').textContent='Nada para importar.';const b=$('#imp-go');b.disabled=true;busy++;
+ try{await api('/itens',{method:'POST',body:lines.map(c=>({descricao:c[0].slice(0,160),qtd:+String(c[1]||'1').replace(',','.')||1,unidade:c[2]||'un',categoria:c[3]||'Outros',local:c[4]||'Casa Parauapebas',destino:c[5]||'',patrimonio:c[6]||'',estado:'Bom',obs:'',romaneio:null,origem:'importacao'}))});
+  $('#imp-msg').textContent=`${lines.length} itens importados.`;$('#imp-txt').value=''}catch(err){$('#imp-msg').textContent='Erro ao importar; nada foi gravado. Tente de novo.'}finally{busy--;b.disabled=false;await load()}};
+
+/* ---------- romaneios ---------- */
+$('#r-resp').value=LS.get('mt-resp')||'';
+$('#rform').addEventListener('submit',async e=>{e.preventDefault();const g=id=>$(id).value.trim();
+ const d={destino:g('#r-dest'),contrato:g('#r-ctr'),origem:g('#r-orig'),localCarga:g('#r-loc'),transportadora:g('#r-transp'),placa:g('#r-placa').toUpperCase(),motorista:g('#r-mot'),data:g('#r-data'),responsavel:g('#r-resp'),status:'Aberto'};
+ try{const[row]=await api('/romaneios',{method:'POST',prefer:'return=representation',body:out(d)});LS.set('mt-resp',d.responsavel);LS.set('mt-rom',row.id);$('#rom-new').open=false;for(const id of ['#r-ctr','#r-transp','#r-placa','#r-mot','#r-data'])$(id).value='';await load();$('#c-rom').value=row.id;toast(row.numero+' criado. Já pode registrar o carregamento.');location.hash='carregar'}catch(err){toast('Não foi possível criar o romaneio.')}});
+const romItens=r=>itens.filter(i=>i.romaneio===r.id||(Array.isArray(i.romAnteriores)&&i.romAnteriores.includes(r.id))).sort((a,b)=>String(a.cod).localeCompare(String(b.cod)));
+function renderRoms(){const r=openRom&&romById(openRom);$('#rom-list').hidden=!!r;$('#rom-doc').hidden=!r;if(r)return renderDoc(r);
+ const s=[...roms].sort((a,b)=>String(b.numero).localeCompare(String(a.numero)));
+ $('#roms').innerHTML=s.map(r=>{const it=romItens(r);return `<button class="card rc ${r.status==='Expedido'?'exp':''}" data-r="${esc(r.id)}"><b>${esc(r.numero)} → ${esc(r.destino)}</b>
+ <span class="hint">${esc(r.placa?'Carreta '+r.placa:'Placa não informada')}</span><br>${it.length} itens · viagem ${esc(fmtD(r.data))}<br><span class="pill ${r.status==='Expedido'?'p-exp':'p-rom'}">${esc(r.status==='Expedido'?'Expedido':'Em carregamento')}</span></button>`}).join('');
+ $('#r-empty').hidden=roms.length>0||!ready}
+$('#roms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){openRom=b.dataset.r;renderRoms();scrollTo(0,0)}});
+function renderDoc(r){const it=romItens(r),exp=r.status==='Expedido';
+ $('#rom-doc').innerHTML=`<div class="row" style="margin-bottom:14px"><button id="d-back" type="button">← Romaneios</button><button class="pri" id="d-html" type="button">Baixar para imprimir</button><button id="d-csv" type="button">Baixar CSV</button><button id="d-copy" type="button">Copiar para Excel</button><button class="${exp?'':'dark'}" id="d-exp" type="button">${exp?'Reabrir romaneio':'Fechar e marcar como expedido'}</button></div>
+ <div class="paper">${docHtml(r,it,!exp)}</div>${it.length?'':'<p class="empty">Romaneio vazio. Registre os itens na aba Carregamento.</p>'}`;
+ $('#d-back').onclick=()=>{openRom=null;renderRoms()};
+ $('#d-html').onclick=async()=>{const m=await inline(it);save(`${r.numero}.html`,`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(r.numero)}</title><style>${PRINT_CSS}</style></head><body><div class="paper">${docHtml(r,it,false,m)}</div></body></html>`)};
+ $('#d-csv').onclick=()=>save(`${r.numero}.csv`,'﻿'+csv(r,it,';'));
+ $('#d-copy').onclick=async()=>{try{await navigator.clipboard.writeText(csv(r,it,'\t'));toast('Copiado. Cole no Excel.')}catch(e){toast('O navegador bloqueou a cópia; use Baixar CSV.')}};
+ $('#d-exp').onclick=async()=>{if(!exp&&!it.length)return toast('Registre itens antes de expedir.');busy++;try{await api('/romaneios?id=eq.'+enc(r.id),{method:'PATCH',body:exp?{status:'Aberto'}:{status:'Expedido',expedido_em:new Date().toISOString()}});if(!exp)await api('/itens?romaneio=eq.'+enc(r.id)+'&local=neq.'+enc(r.destino),{method:'PATCH',body:{local:r.destino}});toast(exp?'Romaneio reaberto.':r.numero+' expedido.')}catch(e){toast('Não foi possível atualizar.')}finally{busy--;await load()}};
+ $('#rom-doc').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{try{await updItem(b.dataset.rm,{romaneio:null});toast('Item retirado do romaneio.');await load()}catch(e){toast('Não foi possível retirar.')}})}
+async function inline(it){const m=new Map(),c={};for(const i of it){const u=!img(i.thumb)&&furl(i.fotoUrl);if(!u)continue;try{c[u]=c[u]||await resize(await (await fetch(u)).blob(),140,.6);m.set(i.id,c[u])}catch(e){}}return m}
+function docHtml(r,it,edit,m){const tq=it.length;
+ return `<div class="hd"><div><h3>Romaneio de transferência de materiais</h3><div style="font-size:14px;margin-top:4px">${esc(r.origem)}</div></div><div class="num">${esc(r.numero)}</div></div>
+ <div class="meta"><div><span>Destino</span>${esc(r.destino)}</div><div><span>Contrato / CC destino</span>${esc(r.contrato||'—')}</div><div><span>Local de carregamento</span>${esc(r.localCarga||'—')}</div>
+ <div><span>Transportadora</span>${esc(r.transportadora||'—')}</div><div><span>Placa da carreta</span>${esc(r.placa||'—')}</div><div><span>Motorista</span>${esc(r.motorista||'—')}</div>
+ <div><span>Data da viagem</span>${esc(fmtD(r.data))}</div><div><span>Responsável</span>${esc(r.responsavel||'—')}</div><div><span>Situação</span>${esc(r.status==='Expedido'?'Expedido':'Em carregamento')}${r.expedidoEm?' em '+esc(new Date(r.expedidoEm).toLocaleDateString('pt-BR')):''}</div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Foto</th><th>Código</th><th>Descrição</th><th>Patrimônio</th><th>Qtd</th><th>Un</th><th>Estado</th>${edit?'<th></th>':''}</tr></thead><tbody>
+ ${it.map((i,k)=>`<tr><td>${k+1}</td><td>${(m&&m.get(i.id))||th(i)?`<img class="th" alt="" src="${esc((m&&m.get(i.id))||th(i))}">`:''}</td><td class="c">${esc(i.cod)}</td><td>${esc(i.descricao)}${i.obs?`<br><small style="color:#555">${esc(i.obs)}</small>`:''}</td><td>${esc(i.patrimonio)}</td><td class="n">${esc(fmtQ(i.qtd))}</td><td>${esc(i.unidade)}</td><td>${esc(i.estado)}</td>${edit?`<td>${i.romaneio===r.id?`<button type="button" class="danger" data-rm="${esc(i.id)}">Retirar</button>`:''}</td>`:''}</tr>`).join('')}
+ </tbody></table></div><p style="font-size:14px;margin-top:10px"><b>${tq}</b> ${tq===1?'item':'itens'} relacionados.</p>
+ <div class="sig"><div>Expedição (nome / data)</div><div>Motorista / transportador (nome / data)</div><div>Recebimento no destino (nome / data)</div></div>`}
+const PRINT_CSS=`body{font:13px Arial,sans-serif;color:#111;margin:0}.paper{padding:10mm}h3{font-size:20px;margin:0}.hd{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}.num{font:700 22px Arial;background:#f2c200;padding:2px 10px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin-bottom:12px}.meta span{display:block;color:#555;font-size:11px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:middle}th{background:#eee}tr{page-break-inside:avoid}.n{text-align:right}.th{width:40px;height:40px;object-fit:cover}.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;text-align:center;font-size:12px}.sig div{border-top:1px solid #111;padding-top:4px}@page{size:A4;margin:10mm}`;
+function csv(r,it,s){const c=v=>{v=String(v??'');return s===';'&&/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
+ const head=[['Romaneio',r.numero],['Origem',r.origem],['Destino',r.destino],['Contrato destino',r.contrato],['Transportadora',r.transportadora],['Placa',r.placa],['Motorista',r.motorista],['Data da viagem',fmtD(r.data)],['Responsável',r.responsavel],['Situação',r.status],[]];
+ return [...head,['Item','Código','Descrição','Patrimônio','Quantidade','Unidade','Categoria','Estado','Observação','Local de origem'],...it.map((i,k)=>[k+1,i.cod,i.descricao,i.patrimonio,String(i.qtd).replace('.',','),i.unidade,i.categoria,i.estado,i.obs,r.localCarga||i.local])].map(l=>l.map(c).join(s)).join('\r\n')}
+$('#b-csv').onclick=()=>{const rows=filtered(),c=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ save('materiais-desmobilizacao.csv','﻿'+[['Código','Descrição','Patrimônio','Quantidade','Unidade','Categoria','Estado','Local','Destino','Situação','Romaneio','Observações'],...rows.map(i=>[i.cod,i.descricao,i.patrimonio,String(i.qtd).replace('.',','),i.unidade,i.categoria,i.estado,i.local,i.destino,st(i),romById(i.romaneio)?.numero||'',i.obs])].map(l=>l.map(c).join(';')).join('\r\n'))};
+function save(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Arquivo pronto: '+filename)}
+
+/* ---------- render geral ---------- */
+function renderAll(){const c={sem:0,rom:0,exp:0};for(const i of itens){const s=st(i);if(s==='Fora de romaneio')c.sem++;if(s==='Em carga')c.rom++;if(s==='Expedido')c.exp++}
+ $('#s-tot').textContent=itens.length;$('#s-sem').textContent=c.sem;$('#s-rom').textContent=c.rom;$('#s-exp').textContent=c.exp;
+ const locs=[...new Set([...LOCS,...itens.map(i=>i.local).filter(Boolean)])],dests=[...new Set([...DESTS,...itens.map(i=>i.destino),...roms.map(r=>r.destino)].filter(Boolean))];
+ $('#l-loc').innerHTML=locs.map(v=>`<option value="${esc(v)}">`).join('');$('#l-dest').innerHTML=dests.map(v=>`<option value="${esc(v)}">`).join('');
+ for(const [id,arr] of [['#fl-loc',locs],['#fl-dest',dests]]){const el=$(id),v=el.value;el.innerHTML=opts(arr,'Todos');el.value=v}
+ renderTrip();renderList();renderRoms()}
+
+route();renderAll();
+(async()=>{if(!CODE)return showGate();try{if(await api('/rpc/check_code',{method:'POST',body:{}}))return load();CODE='';LS.del('mt-code');showGate('O código mudou. Digite o novo código.')}catch(e){note('Sem conexão com o banco agora. Tentando de novo…');setTimeout(load,5000)}})();
+}
+</script>
+</body></html>
